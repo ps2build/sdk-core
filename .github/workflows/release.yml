@@ -14,19 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: ps2build/setup-sdk@aa8619b0ee7f611b5497cba7aab1c054ad0f738b
+      - uses: ps2build/setup-sdk@v1
         with:
-          ps2dev: /opt/ps2dev
           components: toolchain,tools,ninja,llvm-toolchain
 
       - name: Install core/common
         run: |
-          mkdir -p /opt/ps2dev/packages/core /opt/ps2dev/packages-llvm/core
-          cp -a core/common /opt/ps2dev/packages/core/common
-          cp -a core/common /opt/ps2dev/packages-llvm/core/common
+          mkdir -p "$PS2BUILD_SDK"/packages/core "$PS2BUILD_SDK"/packages-llvm/core
+          cp -a core/common "$PS2BUILD_SDK"/packages/core/common
+          cp -a core/common "$PS2BUILD_SDK"/packages-llvm/core/common
 
       - name: Build and install
-        run: ps2build install -c ps2workspace.yaml --packages /opt/ps2dev/packages
+        run: ps2build install -c ps2workspace.yaml --packages "$PS2BUILD_SDK"/packages
 
       - name: Build and install with LLVM
         run: |
@@ -34,16 +33,16 @@ jobs:
             -c ps2workspace.yaml \
             -o build-llvm \
             --toolchain llvm \
-            --packages /opt/ps2dev/packages-llvm
+            --packages "$PS2BUILD_SDK"/packages-llvm
 
       - name: Collect licenses
         run: |
-          mkdir -p /opt/ps2dev/licenses/core
-          cp LICENSE /opt/ps2dev/licenses/core/LICENSE
+          mkdir -p "$PS2BUILD_SDK"/licenses/core
+          cp LICENSE "$PS2BUILD_SDK"/licenses/core/LICENSE
 
       - name: Package
         run: |
-          (cd /opt/ps2dev && \
+          (cd "$PS2BUILD_SDK" && \
             zip -r "$GITHUB_WORKSPACE/sdk-core-${GITHUB_REF_NAME}-gcc.zip" packages licenses/core && \
             zip -r "$GITHUB_WORKSPACE/sdk-core-${GITHUB_REF_NAME}-llvm.zip" packages-llvm)
 
