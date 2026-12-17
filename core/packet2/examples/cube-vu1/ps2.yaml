@@ -1,0 +1,9 @@
+project: packet2-example-cube-vu1
+
+targets:
+  - name: cube-vu1
+    type: ee
+    sources:
+      - cube.c
+      - cube.vcl
+    libs: [packet2, draw, graph, math3d, dma, pad]
