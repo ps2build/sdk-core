@@ -1,0 +1,8 @@
+project: draw-example-cube
+
+targets:
+  - name: cube
+    type: ee
+    sources:
+      - main.c
+    libs: [draw, graph, math3d, packet2, dma, pad]
