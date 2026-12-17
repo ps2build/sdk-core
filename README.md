@@ -8,4 +8,4 @@ Based on code originally developed by the [ps2dev/ps2sdk](https://github.com/ps2
 
 ## Licensing
 
-Code carried over from ps2sdk keeps its original license and copyright notices, predominantly the Academic Free License v2.0 (see `LICENSE`), with some modules under AFL-3.0, LGPL-2 or GPL-2. New code is licensed AFL-2.0 unless a file says otherwise.
+Code carried over from ps2sdk keeps its original license and copyright notices. Most of it is under the Academic Free License v2.0 (see `LICENSE`). Some files carry other notices: AFL-3.0 in hdpro_atad and in common's `ps2smb.h`, BSD terms in the lwIP stack in ps2ip and in some socket headers, and MIT, BSD, APSL-1.1 and newlib terms in the third-party libc code in sysclib. sdk-core contains no GPL or LGPL code. New code is licensed AFL-2.0 unless a file says otherwise.
